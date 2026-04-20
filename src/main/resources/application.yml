@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: basket-service
+
+  data:
+    redis:
+      url: redis://:sa@localhost:6378
+
+  cache:
+    type: redis
+    redis:
+      time-to-live: 60000
+  mongodb:
+    uri: mongodb://localhost:27017/basket-service
+
+basket:
+  client:
+    platzi: https://api.escuelajs.co/api/v1

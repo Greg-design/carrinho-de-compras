@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  mongo:
+    container_name: mongodb
+    image: mongo:6
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  redis:
+    image: redis:7
+    restart: always
+    ports:
+      - "6378:6379"
+    command: redis-server --requirepass sa
+
+volumes:
+  mongo-data:
